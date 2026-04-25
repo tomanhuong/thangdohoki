@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOKI · Thang Đo — Bạn đang thoả mãn cơn khát của bố mẹ ở mức nào?</title>
+<meta name="description" content="15 câu hỏi giúp bạn nhìn rõ: mình đã đáp ứng 5 cơn khát thật sự của bố mẹ đến mức nào.">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #2B296D;
+  --white: #FFFFFF;
+  --orange: #FDB913;
+  --teal: #00A79D;
+  --gray-bg: #F4F4F6;
+  --gray-text: #6B6B7B;
+  --dark-text: #3D3D3D;
+  --red-soft: #E85D5D;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--dark-text);
+  line-height: 1.75;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== SCREEN CONTAINER ========== */
+.screen {
+  display: none;
+  min-height: 100dvh;
+  animation: fadeIn 0.5s ease;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== SCREEN 1: BIG WHY ========== */
+.screen-why {
+  background: var(--navy);
+  color: var(--white);
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.why-content {
+  max-width: 640px;
+  width: 100%;
+}
+
+.why-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  border: 1.5px solid var(--orange);
+  border-radius: 100px;
+  padding: 0.35rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.why-title {
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+}
+
+.why-title em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.why-body {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 2.5rem;
+}
+
+.why-body p { margin-bottom: 0.8rem; }
+
+.why-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--teal);
+  margin: 0 auto 2rem;
+}
+
+.why-steps {
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+.why-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.why-step-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--orange);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.why-step-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.88);
+}
+
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--orange);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 100px;
+  padding: 1.1rem 2.8rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(253,185,19,0.3);
+}
+
+.btn-start svg { width: 18px; height: 18px; }
+
+.why-note {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ========== SCREEN 2: QUESTIONS ========== */
+.screen-quiz {
+  background: var(--gray-bg);
+}
+
+.quiz-header {
+  background: var(--navy);
+  padding: 1.2rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.quiz-header-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.quiz-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 100px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--orange);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+.quiz-progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.quiz-progress-text .current-group {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.quiz-body {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Group intro */
+.group-intro {
+  display: none;
+  max-width: 640px;
+  width: 100%;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+  margin-top: 1rem;
+}
+
+.group-intro.active { display: block; }
+
+.group-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-size: 1.5rem;
+}
+
+.group-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.group-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.group-desc {
+  font-size: 1.1rem;
+  color: var(--gray-text);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.btn-group-start {
+  background: var(--navy);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 100px;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-group-start:hover { transform: translateY(-1px); }
+
+/* Question card */
+.question-card {
+  display: none;
+  max-width: 640px;
+  width: 100%;
+  animation: fadeIn 0.45s ease;
+  margin-top: 1rem;
+}
+
+.question-card.active { display: block; }
+
+.q-card-main {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.q-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.8rem;
+}
+
+.q-text {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* Rating buttons */
+.q-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.q-rating-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 1rem 1.15rem;
+  background: var(--gray-bg);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.0rem;
+  color: var(--dark-text);
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.q-rating-btn:hover {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.q-rating-btn.selected {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.q-rating-btn.selected .rating-num {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.rating-num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--navy);
+  transition: all 0.2s;
+}
+
+.q-rating-btn.selected .rating-num { border-color: var(--orange); }
+
+.rating-label {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Navigation */
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.2rem;
+  max-width: 640px;
+  width: 100%;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1.0rem;
+  color: var(--gray-text);
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+
+.btn-back:hover { color: var(--navy); }
+
+.btn-next {
+  background: var(--navy);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 100px;
+  padding: 0.75rem 1.8rem;
+  cursor: pointer;
+  opacity: 0.35;
+  pointer-events: none;
+  transition: all 0.2s;
+}
+
+.btn-next.enabled {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-next.enabled:hover { transform: translateY(-1px); }
+
+/* ========== SCREEN 3: RESULTS ========== */
+.screen-result {
+  background: var(--gray-bg);
+}
+
+.result-hero {
+  background: var(--navy);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--white);
+}
+
+.result-hero-inner { max-width: 580px; margin: 0 auto; }
+
+.result-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1.2rem;
+}
+
+.result-score {
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.result-score-label {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 1.5rem;
+}
+
+.result-level {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 400px;
+  margin: 0 auto 1rem;
+}
+
+.result-level-desc {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Lăng kính sections */
+.result-body {
+  padding: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.lens-section {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2rem 1.8rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.lens-tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+
+.lens-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.lens-content {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--dark-text);
+}
+
+.lens-content p { margin-bottom: 0.8rem; }
+
+/* Bar chart for cơn khát */
+.khat-bars {
+  margin: 1.2rem 0;
+}
+
+.khat-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.khat-bar-label {
+  width: 120px;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: right;
+}
+
+.khat-bar-track {
+  flex: 1;
+  height: 24px;
+  background: var(--gray-bg);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.khat-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: var(--navy);
+  transition: width 1s ease;
+  min-width: 4px;
+}
+
+.khat-bar-fill.lowest { background: var(--red-soft); }
+
+.khat-bar-score {
+  width: 36px;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.khat-bar-score.lowest { color: var(--red-soft); }
+
+/* Action card */
+.action-card {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: var(--white);
+  margin-top: 1rem;
+}
+
+.action-card-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.action-card-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.88);
+}
+
+/* Closing */
+.result-closing {
+  background: var(--navy);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+
+.result-closing p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 0.8rem;
+}
+
+.result-closing .highlight {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.result-closing .closing-final {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-top: 1.2rem;
+  font-style: italic;
+}
+
+.btn-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--gray-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  border: 1.5px solid #ddd;
+  border-radius: 100px;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  margin: 1.5rem auto;
+  transition: all 0.2s;
+}
+
+.btn-retry:hover { border-color: var(--navy); color: var(--navy); }
+
+.result-footer {
+  text-align: center;
+  padding-bottom: 3rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .q-card-main { padding: 1.5rem 1.2rem; }
+  .lens-section { padding: 1.5rem 1.2rem; }
+  .result-closing { padding: 2rem 1.2rem; }
+  .khat-bar-label { width: 95px; font-size: 0.82rem; }
+  .why-content { padding: 0; }
+  .group-intro { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== SCREEN 1: BIG WHY ==================== -->
+<div class="screen screen-why active" id="screen-why">
+  <div class="why-content">
+    <div class="why-badge">HOKI · Thang Đo</div>
+    
+    <h1 class="why-title">Bạn yêu bố mẹ.<br>Nhưng bố mẹ đang <em>khát</em> điều gì?</h1>
+    
+    <div class="why-body">
+      <p>Gọi điện đều. Gửi tiền đủ. Mua quà Tết. Tất cả đều tốt.</p>
+      <p>Nhưng bố mẹ có 5 cơn khát mà tiền quà không thoả mãn được — và có thể, bạn đang yêu bố mẹ rất nhiều, nhưng lại yêu ở chỗ họ không khát nhất.</p>
+      <p>15 câu hỏi sau sẽ giúp bạn nhìn rõ: mình đã đáp ứng đến đâu.</p>
+    </div>
+    
+    <div class="why-divider"></div>
+    
+    <div class="why-steps">
+      <div class="why-step">
+        <div class="why-step-num">1</div>
+        <div class="why-step-text">Đọc từng câu. Dừng lại. Nghĩ về bố mẹ mình — thật sự nghĩ.</div>
+      </div>
+      <div class="why-step">
+        <div class="why-step-num">2</div>
+        <div class="why-step-text">Chấm điểm theo thực tế — không phải theo mong muốn.</div>
+      </div>
+      <div class="why-step">
+        <div class="why-step-num">3</div>
+        <div class="why-step-text">Nhận kết quả: cơn khát nào đang bị bỏ quên nhất — và bạn có thể làm gì trong 7 ngày tới.</div>
+      </div>
+    </div>
+    
+    <button class="btn-start" onclick="startQuiz()">
+      Bắt đầu
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    
+    <div class="why-note">Khoảng 5 phút · Không thu thập thông tin cá nhân</div>
+  </div>
+</div>
+
+<!-- ==================== SCREEN 2: QUIZ ==================== -->
+<div class="screen screen-quiz" id="screen-quiz">
+  <div class="quiz-header">
+    <div class="quiz-header-inner">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="quiz-progress-text">
+        <span id="progress-count">Câu 1 / 15</span>
+        <span class="current-group" id="progress-group">Cơn khát 1: Lắng nghe</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="quiz-body" id="quiz-body">
+    <!-- Dynamically rendered -->
+  </div>
+</div>
+
+<!-- ==================== SCREEN 3: RESULTS ==================== -->
+<div class="screen screen-result" id="screen-result">
+  <div class="result-hero">
+    <div class="result-hero-inner">
+      <div class="result-badge">Kết quả của bạn</div>
+      <div class="result-score" id="result-score">0</div>
+      <div class="result-score-label">/ 100 điểm</div>
+      <div class="result-level" id="result-level"></div>
+      <div class="result-level-desc" id="result-level-desc"></div>
+    </div>
+  </div>
+  
+  <div class="result-body" id="result-body">
+    <!-- Dynamically rendered -->
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const GROUPS = [
+  {
+    id: 'langnghe',
+    name: 'Lắng nghe',
+    icon: '👂',
+    label: 'Cơn khát 1 / 5',
+    desc: 'Bố mẹ cần: được lắng nghe thật sự — không qua điện thoại 5 phút rồi tắt.',
+    action: 'Gọi cho bố/mẹ, hỏi: "Bố/mẹ ơi, kể con nghe chuyện hồi bố/mẹ bằng tuổi con đi." Chỉ cần nghe — không cần nói gì nhiều.'
+  },
+  {
+    id: 'congnhan',
+    name: 'Công nhận',
+    icon: '✨',
+    label: 'Cơn khát 2 / 5',
+    desc: 'Bố mẹ cần: cảm thấy cuộc đời họ đáng được ghi nhận — không phải chỉ là "bố mẹ nuôi con khổ lắm."',
+    action: 'Nhắn hoặc nói thẳng với bố/mẹ: "Con tự hào vì bố/mẹ đã vượt qua những gì bố/mẹ đã trải." Không cần dịp lễ.'
+  },
+  {
+    id: 'chiase',
+    name: 'Chia sẻ',
+    icon: '💬',
+    label: 'Cơn khát 3 / 5',
+    desc: 'Bố mẹ cần: được nói ra những điều chưa ai hỏi — những câu chuyện đang nằm im trong lòng họ.',
+    action: 'Hỏi bố/mẹ: "Có chuyện gì bố/mẹ chưa kể cho ai không? Con muốn nghe." Đừng ngạc nhiên nếu bố/mẹ khóc.'
+  },
+  {
+    id: 'contruongthanh',
+    name: 'Con trưởng thành',
+    icon: '🌱',
+    label: 'Cơn khát 4 / 5',
+    desc: 'Bố mẹ cần: thấy con hiểu họ, quan tâm họ — không chỉ là gửi tiền và hỏi "bố mẹ có khoẻ không."',
+    action: 'Kể cho bố/mẹ 1 điều khó khăn bạn đang gặp — thay vì nói "con ổn." Để bố/mẹ thấy: con đã lớn, con tin tưởng bố mẹ.'
+  },
+  {
+    id: 'disan',
+    name: 'Di sản tinh thần',
+    icon: '📖',
+    label: 'Cơn khát 5 / 5',
+    desc: 'Bố mẹ cần: câu chuyện còn, họ còn — truyền được điều gì đó trước khi quá muộn.',
+    action: 'Bật ghi âm điện thoại, hỏi bố/mẹ: "Bố/mẹ muốn cháu con sau này biết điều gì nhất về bố/mẹ?" Giữ file đó lại.'
+  }
+];
+
+const RATING_LABELS = [
+  { value: 1, short: 'Hầu như không', desc: 'Chưa bao giờ hoặc gần như chưa bao giờ' },
+  { value: 2, short: 'Hiếm khi', desc: 'Có thể 1-2 lần, nhưng rất lâu rồi' },
+  { value: 3, short: 'Thỉnh thoảng', desc: 'Có nhưng không thường xuyên' },
+  { value: 4, short: 'Thường xuyên', desc: 'Làm khá đều, ý thức rõ' },
+  { value: 5, short: 'Luôn luôn', desc: 'Đây là điều tự nhiên trong mối quan hệ của bạn' }
+];
+
+const QUESTIONS = [
+  // Lắng nghe
+  {
+    group: 0,
+    text: 'Lần cuối bạn ngồi xuống, không làm gì khác, chỉ nghe bố/mẹ kể một câu chuyện về cuộc đời họ — là khi nào? Bạn có nhớ không?',
+    reverse: false
+  },
+  {
+    group: 0,
+    text: 'Khi bố/mẹ bắt đầu kể chuyện ngày xưa, bạn có hỏi thêm — "Rồi sao nữa hả bố/mẹ?" — hay để câu chuyện tự tắt giữa chừng?',
+    reverse: false
+  },
+  {
+    group: 0,
+    text: 'Khi bố/mẹ có điều vui, điều buồn, điều lo — người đầu tiên họ muốn kể có phải là bạn không?',
+    reverse: false
+  },
+  // Công nhận
+  {
+    group: 1,
+    text: 'Bạn có từng nhìn thẳng vào mắt bố/mẹ và nói: "Cuộc đời bố/mẹ thật phi thường" — không phải ngày lễ, không phải khi họ ốm, mà trong một ngày bình thường?',
+    reverse: false
+  },
+  {
+    group: 1,
+    text: 'Bạn có biết bố/mẹ tự hào nhất về điều gì trong đời họ — và đã bao giờ nói cho họ nghe rằng bạn cũng tự hào về điều đó?',
+    reverse: false
+  },
+  {
+    group: 1,
+    text: 'Bố/mẹ đã đi qua biết bao giai đoạn khó khăn. Bạn có từng nói với họ — không phải "con biết" — mà là "con ngưỡng mộ bố/mẹ vì điều đó"?',
+    reverse: false
+  },
+  // Chia sẻ
+  {
+    group: 2,
+    text: 'Bạn có bao giờ chủ động hỏi bố/mẹ: "Hồi trẻ bố/mẹ mơ ước điều gì?" hoặc "Có chuyện gì bố/mẹ chưa kể cho ai không?" — hay những câu hỏi đó chưa bao giờ được đặt ra?',
+    reverse: false
+  },
+  {
+    group: 2,
+    text: 'Bạn có biết một điều gì đó thật sâu về bố/mẹ — một nỗi đau, một niềm vui, một bí mật — mà hầu hết anh chị em và người thân khác không biết?',
+    reverse: false
+  },
+  {
+    group: 2,
+    text: 'Bố/mẹ đã bao giờ bắt đầu kể một câu chuyện — rồi dừng lại giữa chừng, nói "thôi, chuyện cũ rồi" hoặc "nói con cũng không hiểu đâu" — như thể họ đã quen với việc không ai muốn nghe?',
+    reverse: true
+  },
+  // Con trưởng thành
+  {
+    group: 3,
+    text: 'Bạn có hỏi bố/mẹ: "Dạo này bố/mẹ có buồn gì không?" — hay mỗi cuộc gọi chỉ dừng ở "bố mẹ khoẻ không, ăn uống đầy đủ không"?',
+    reverse: false
+  },
+  {
+    group: 3,
+    text: 'Bạn có kể cho bố/mẹ nghe phần khó khăn thật sự trong cuộc sống của mình — hay luôn nói "con ổn" để họ yên tâm?',
+    reverse: false
+  },
+  {
+    group: 3,
+    text: 'Nếu có ai hỏi bố/mẹ về bạn — bạn có biết bố/mẹ sẽ nói câu gì không? Và câu đó — có phải là câu bạn muốn nghe?',
+    reverse: false
+  },
+  // Di sản
+  {
+    group: 4,
+    text: 'Những câu chuyện bố/mẹ từng kể — bạn có ghi lại ở đâu không? Viết, ghi âm, quay video — hay tất cả đang nằm trong trí nhớ, và trí nhớ thì sẽ phai?',
+    reverse: false
+  },
+  {
+    group: 4,
+    text: 'Bạn có biết bố/mẹ muốn con cháu đời sau nhớ điều gì nhất về họ — hay chưa ai từng hỏi câu đó?',
+    reverse: false
+  },
+  {
+    group: 4,
+    text: 'Nếu hôm nay bố/mẹ không còn nữa — bạn có đủ câu chuyện để kể lại cho con mình: ông bà là người như thế nào?',
+    reverse: false
+  }
+];
+
+const LEVELS = [
+  {
+    max: 25,
+    title: '"Bạn yêu bố mẹ — nhưng cơn khát vẫn còn nguyên"',
+    desc: 'Phần lớn nỗ lực đang ở phương tiện — tiền, quà, cuộc gọi ngắn. 5 cơn khát hầu như chưa được chạm tới. Đây là thực trạng phổ biến — không phải lỗi của bạn.'
+  },
+  {
+    max: 50,
+    title: '"Bạn đã chạm — nhưng chưa thoả"',
+    desc: 'Một vài cơn khát bắt đầu được đáp ứng, nhưng còn nhiều khoảng trống. Bố mẹ cảm nhận được tình yêu, nhưng vẫn có những điều họ chưa nói ra.'
+  },
+  {
+    max: 75,
+    title: '"Bạn gần gũi với bố mẹ hơn đa số"',
+    desc: 'Bạn đã làm được nhiều điều mà ít người con nào làm. Nhưng vẫn có 1–2 cơn khát chưa được thoả — và đó có thể là điều quan trọng nhất.'
+  },
+  {
+    max: 100,
+    title: '"Bạn đang thoả mãn bố mẹ sâu sắc"',
+    desc: 'Bạn không chỉ yêu bố mẹ — bạn đang thật sự lắng nghe, công nhận, chia sẻ, và giữ lại di sản. Giờ là lúc ghi lại — để câu chuyện này còn mãi.'
+  }
+];
+
+// ==================== STATE ====================
+let answers = new Array(15).fill(null);
+let currentView = 'group-intro'; // 'group-intro' or 'question'
+let currentGroup = 0;
+let currentQ = 0; // global question index 0-14
+
+// ==================== FUNCTIONS ====================
+function startQuiz() {
+  document.getElementById('screen-why').classList.remove('active');
+  document.getElementById('screen-quiz').classList.add('active');
+  renderGroupIntro(0);
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function renderGroupIntro(gIdx) {
+  const g = GROUPS[gIdx];
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `
+    <div class="group-intro active">
+      <div class="group-icon">${g.icon}</div>
+      <div class="group-label">${g.label}</div>
+      <div class="group-name">${g.name}</div>
+      <div class="group-desc">${g.desc}</div>
+      <button class="btn-group-start" onclick="startGroup(${gIdx})">Tiếp tục</button>
+    </div>
+  `;
+  currentView = 'group-intro';
+  currentGroup = gIdx;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startGroup(gIdx) {
+  const firstQ = gIdx * 3;
+  renderQuestion(firstQ);
+}
+
+function renderQuestion(qIdx) {
+  currentQ = qIdx;
+  currentView = 'question';
+  const q = QUESTIONS[qIdx];
+  const g = GROUPS[q.group];
+  const qInGroup = qIdx - q.group * 3 + 1;
+  
+  let ratingsHTML = RATING_LABELS.map(r => {
+    const sel = answers[qIdx] === r.value ? ' selected' : '';
+    return `
+      <button class="q-rating-btn${sel}" onclick="selectRating(${qIdx}, ${r.value}, this)">
+        <span class="rating-num">${r.value}</span>
+        <span class="rating-label"><strong>${r.short}</strong> — ${r.desc}</span>
+      </button>
+    `;
+  }).join('');
+  
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `
+    <div class="question-card active">
+      <div class="q-card-main">
+        <div class="q-number">${g.name} · Câu ${qInGroup} / 3</div>
+        <div class="q-text">${q.text}</div>
+        <div class="q-rating">${ratingsHTML}</div>
+      </div>
+    </div>
+    <div class="q-nav">
+      <button class="btn-back" onclick="goBack(${qIdx})">${qIdx > 0 ? '← Quay lại' : ''}</button>
+      <button class="btn-next ${answers[qIdx] !== null ? 'enabled' : ''}" id="btn-next" onclick="goNext(${qIdx})">
+        ${qIdx === 14 ? 'Xem kết quả' : 'Tiếp theo →'}
+      </button>
+    </div>
+  `;
+  
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectRating(qIdx, value, btn) {
+  answers[qIdx] = value;
+  
+  // Update UI
+  btn.closest('.q-rating').querySelectorAll('.q-rating-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  
+  // Enable next button
+  document.getElementById('btn-next').classList.add('enabled');
+  
+  // Auto-advance after 500ms
+  setTimeout(() => goNext(qIdx), 500);
+}
+
+function goNext(qIdx) {
+  if (answers[qIdx] === null) return;
+  
+  if (qIdx === 14) {
+    showResults();
+    return;
+  }
+  
+  const nextQ = qIdx + 1;
+  const nextGroup = QUESTIONS[nextQ].group;
+  
+  if (nextGroup !== QUESTIONS[qIdx].group) {
+    renderGroupIntro(nextGroup);
+  } else {
+    renderQuestion(nextQ);
+  }
+}
+
+function goBack(qIdx) {
+  if (qIdx === 0) return;
+  renderQuestion(qIdx - 1);
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const pct = (answered / 15) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  
+  if (currentView === 'question') {
+    document.getElementById('progress-count').textContent = `Câu ${currentQ + 1} / 15`;
+  } else {
+    const firstQInGroup = currentGroup * 3;
+    const answeredBefore = answers.slice(0, firstQInGroup).filter(a => a !== null).length;
+    document.getElementById('progress-count').textContent = `${answeredBefore} / 15 đã trả lời`;
+  }
+  
+  document.getElementById('progress-group').textContent = `${GROUPS[currentGroup].name}`;
+}
+
+// ==================== RESULTS ====================
+function showResults() {
+  document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-result').classList.add('active');
+  window.scrollTo(0, 0);
+  
+  // Calculate scores
+  const adjustedAnswers = answers.map((a, i) => QUESTIONS[i].reverse ? (6 - a) : a);
+  const rawScore = adjustedAnswers.reduce((s, v) => s + v, 0);
+  const score100 = Math.round((rawScore - 15) / 60 * 100);
+  
+  // Group scores (average per group, 0-100 scale)
+  const groupScores = GROUPS.map((g, gi) => {
+    const qIdxs = [gi*3, gi*3+1, gi*3+2];
+    const sum = qIdxs.reduce((s, qi) => s + adjustedAnswers[qi], 0);
+    const avg = sum / 3;
+    const pct = Math.round((avg - 1) / 4 * 100);
+    return { ...g, avg, pct, sum };
+  });
+  
+  // Find level
+  const level = LEVELS.find(l => score100 <= l.max) || LEVELS[3];
+  
+  // Find lowest group
+  const minPct = Math.min(...groupScores.map(g => g.pct));
+  groupScores.forEach(g => { g.isLowest = g.pct === minPct; });
+  
+  // Animate score
+  const scoreEl = document.getElementById('result-score');
+  animateNumber(scoreEl, 0, score100, 1200);
+  
+  document.getElementById('result-level').textContent = level.title.replace(/"/g, '');
+  document.getElementById('result-level-desc').textContent = level.desc;
+  
+  // Build result body
+  const resultBody = document.getElementById('result-body');
+  
+  // Lens 1: Ghi nhận
+  const highQs = [];
+  adjustedAnswers.forEach((a, i) => { if (a >= 4) highQs.push(i); });
+  
+  let lens1Content = '';
+  if (highQs.length > 0) {
+    const highTexts = highQs.map(i => {
+      const g = GROUPS[QUESTIONS[i].group];
+      return `<li style="margin-bottom:0.5rem"><strong>${g.name}</strong> — ${truncate(QUESTIONS[i].text, 60)}</li>`;
+    }).join('');
+    lens1Content = `<p>Bạn đã làm được những điều này — đó không phải chuyện dễ:</p><ul style="padding-left:1.2rem;margin:0.8rem 0">${highTexts}</ul>`;
+  } else {
+    lens1Content = `<p>Bạn đang ở đây, đang tự hỏi: mình đã thoả mãn bố mẹ đến mức nào. Điều đó đã nói lên rất nhiều.</p><p>Hầu hết người con 25–40 chưa bao giờ dừng lại để nghĩ về câu hỏi này.</p>`;
+  }
+  
+  // Lens 2: Cơn khát nào đang khô nhất
+  const sortedGroups = [...groupScores].sort((a, b) => a.pct - b.pct);
+  const barsHTML = groupScores.map(g => {
+    const cls = g.isLowest ? ' lowest' : '';
+    return `
+      <div class="khat-bar-row">
+        <div class="khat-bar-label">${g.icon} ${g.name}</div>
+        <div class="khat-bar-track">
+          <div class="khat-bar-fill${cls}" style="width:${Math.max(g.pct, 3)}%"></div>
+        </div>
+        <div class="khat-bar-score${cls}">${g.pct}</div>
+      </div>
+    `;
+  }).join('');
+  
+  const lowestGroup = sortedGroups[0];
+  
+  // Lens 3: Action
+  const actionHTML = `
+    <div class="action-card">
+      <div class="action-card-label">Gợi ý 7 ngày tới — ${lowestGroup.icon} ${lowestGroup.name}</div>
+      <div class="action-card-text">${lowestGroup.action}</div>
+    </div>
+  `;
+  
+  resultBody.innerHTML = `
+    <div class="lens-section">
+      <div class="lens-tag">Lăng kính 1</div>
+      <div class="lens-title">Ghi nhận cái đã có</div>
+      <div class="lens-content">${lens1Content}</div>
+    </div>
+    
+    <div class="lens-section">
+      <div class="lens-tag">Lăng kính 2</div>
+      <div class="lens-title">Cơn khát nào đang bị bỏ quên?</div>
+      <div class="lens-content">
+        <div class="khat-bars">${barsHTML}</div>
+        <p style="margin-top:1rem">Cơn khát <strong style="color:var(--red-soft)">${lowestGroup.name}</strong> đang thấp nhất. Có thể đây chính là điều bố mẹ đang chờ đợi nhất — mà bạn chưa chạm tới.</p>
+      </div>
+    </div>
+    
+    <div class="lens-section">
+      <div class="lens-tag">Lăng kính 3</div>
+      <div class="lens-title">Biết rồi — giờ làm gì?</div>
+      <div class="lens-content">
+        <p>Không cần thay đổi tất cả. Chỉ cần bắt đầu từ cơn khát đang khô nhất — bằng một hành động nhỏ trong 7 ngày tới:</p>
+        ${actionHTML}
+      </div>
+    </div>
+    
+    <div class="result-closing">
+      <p>Bạn vừa nhìn vào 5 cơn khát của bố mẹ.</p>
+      <p>Có thể bạn thấy: mình đã yêu bố mẹ rất nhiều — nhưng hình như đang <span class="highlight">yêu ở chỗ bố mẹ không khát nhất.</span></p>
+      <p>Gọi điện đều. Gửi tiền đủ. Mua quà Tết. Tất cả đều tốt.<br>Nhưng bố mẹ vẫn đang chờ một điều khác.</p>
+      <p>Được lắng nghe. Được công nhận. Được chia sẻ.<br>Thấy con trưởng thành. Và truyền lại câu chuyện của mình.</p>
+      <p class="closing-final">"Cuốn hồi ký không phải là đích.<br>Cuốn hồi ký là cái cớ — và là cái cớ tốt nhất —<br>để con và bố mẹ thực sự ngồi xuống với nhau."</p>
+    </div>
+    
+    <div class="result-footer">
+      <button class="btn-retry" onclick="retry()">Làm lại từ đầu</button>
+    </div>
+  `;
+}
+
+function animateNumber(el, from, to, duration) {
+  const start = performance.now();
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(from + (to - from) * eased);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function truncate(text, len) {
+  if (text.length <= len) return text;
+  return text.substring(0, len).replace(/\s+\S*$/, '') + '…';
+}
+
+function retry() {
+  answers = new Array(15).fill(null);
+  currentGroup = 0;
+  currentQ = 0;
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('screen-why').classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
